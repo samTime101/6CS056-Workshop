@@ -6,7 +6,6 @@
 </head>
 
 <body>
-    22 / 33
     <h1>Student Details</h1>
     <p>
         <strong>ID:</strong>
@@ -35,7 +34,6 @@
     <a href="/students/{{ $student->id }}/edit">
         Edit Student
     </a>
-    23 / 33
     <br>
     <a href="/students">
         Back to Students

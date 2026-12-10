@@ -18,7 +18,6 @@
         </div>
     @endif
     <form action="/students/{{ $student->id }}" method="POST">
-        25 / 33
         @csrf
         @method('PUT')
         <div>
@@ -33,7 +32,7 @@
         <br>
         <div>
             <label for="phone">Phone</label>
-            <input type="text" id="phone" name="phone" value="{{ old('phone', $student->phone) }}" 26 / 33>
+            <input type="text" id="phone" name="phone" value="{{ old('phone', $student->phone) }}">
         </div>
         <br>
         <div>
@@ -52,7 +51,6 @@
         </button>
     </form>
     <br>
-    27 / 33
     <a href="/students">
         Back to Students
     </a>

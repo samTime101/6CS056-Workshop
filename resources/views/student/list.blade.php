@@ -6,12 +6,13 @@
 </head>
 
 <body>
-    19 / 33
     <h1>Students</h1>
     @if (session('success'))
         <p>{{ session('success') }}</p>
     @endif
     <a href="/students/create">Create Student</a>
+    <br>
+    <a href="/courses">View Courses</a>
     <table border="1" cellpadding="10">
         <thead>
             <tr>
@@ -36,7 +37,6 @@
                         <a href="/students/{{ $student->id }}/edit">
                             Edit
                         </a>
-                        20 / 33
                         <form action="/students/{{ $student->id }}" method="POST" style="display:inline">
                             @csrf
                             @method('DELETE')

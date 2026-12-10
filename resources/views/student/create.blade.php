@@ -32,7 +32,7 @@
         <br>
         <div>
             <label for="phone">Phone</label>
-            <input type="text" id="phone" name="phone" 13 / 33 value="{{ old('phone') }}">
+            <input type="text" id="phone" name="phone" value="{{ old('phone') }}">
         </div>
         <br>
         <div>
