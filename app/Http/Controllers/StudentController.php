@@ -29,11 +29,7 @@ class StudentController extends Controller
 
         $total = $query->count();
 
-        $students = $query
-            ->orderBy('id')
-            ->skip(($page - 1) * $perPage)
-            ->take($perPage)
-            ->get();
+        $students = $query->orderBy('id')->skip(($page - 1) * $perPage)->take($perPage)->get();
 
         $lastPage = max(1, (int) ceil($total / $perPage));
 

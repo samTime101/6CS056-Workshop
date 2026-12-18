@@ -30,16 +30,9 @@ class CourseController extends Controller
     public function search(Request $request)
     {
         $search = $request->query('search', '');
-
         $user = $request->user();
-
         $query = $user->role === 'admin' ? Course::query() : $user->courses();
-
-        $courses = $query
-            ->where('name', 'like', "%{$search}%")
-            ->latest()
-            ->get();
-
+        $courses = $query->where('name', 'like', "%{$search}%")->latest()->get();
         return response()->json($courses);
     }
 
