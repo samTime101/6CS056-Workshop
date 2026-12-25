@@ -1,11 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <p>tetst</p>
-</body>
-</html>
+@extends('layouts.app')
+
+@section('title', 'Training Institute')
+
+@section('content')
+    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+        <h1 class="text-2xl font-bold text-gray-900">Welcome to Training Institute</h1>
+        <p class="mt-2 text-sm text-gray-600">
+            Manage courses and students from one place.
+        </p>
+    </div>
+@endsection

@@ -3,50 +3,69 @@
 @section('title', 'Students')
 
 @section('content')
-    <h1>Students</h1>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-600">Manage all students enrolled in the institute.</p>
+        </div>
 
-    <a href="{{ route('students.create') }}">Create Student</a>
-
-    <input
-        type="search"
-        id="student-search"
-        placeholder="Search students..."
-    >
-
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
-
-    <div id="student-pagination">
-        <button
-            type="button"
-            id="student-previous"
-            disabled
+        <a
+            href="{{ route('students.create') }}"
+            class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto"
         >
-            Previous
-        </button>
+            Create Student
+        </a>
+    </div>
 
-        <span id="student-page">
-            Page 1
-        </span>
+    <div class="mt-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="mb-4">
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search students..."
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:max-w-sm"
+            >
+        </div>
 
-        <button
-            type="button"
-            id="student-next"
-        >
-            Next
-        </button>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-left text-sm">
+                <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                    <tr>
+                        <th class="px-4 py-3 font-semibold">ID</th>
+                        <th class="px-4 py-3 font-semibold">Name</th>
+                        <th class="px-4 py-3 font-semibold">Email</th>
+                        <th class="px-4 py-3 font-semibold">Phone</th>
+                        <th class="px-4 py-3 font-semibold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
+
+        <div id="student-pagination" class="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
+            <button
+                type="button"
+                id="student-previous"
+                disabled
+                class="inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            >
+                Previous
+            </button>
+
+            <span id="student-page" class="text-sm text-gray-600">
+                Page 1
+            </span>
+
+            <button
+                type="button"
+                id="student-next"
+                class="inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            >
+                Next
+            </button>
+        </div>
     </div>
 
     <script>
@@ -61,7 +80,7 @@
             if (data.students.length === 0) {
                 studentTableRows = `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td>
                     </tr>
                 `;
 
@@ -70,14 +89,14 @@
 
             data.students.forEach(student => {
                 studentTableRows += `
-                    <tr>
-                        <td>${student.id}</td>
-                        <td>${student.name}</td>
-                        <td>${student.email}</td>
-                        <td>${student.phone}</td>
-                        <td>
-                            <a href="/students/${student.id}">View</a>
-                            <a href="/students/${student.id}/edit">Edit</a>
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="whitespace-nowrap px-4 py-3">${student.id}</td>
+                        <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">${student.name}</td>
+                        <td class="whitespace-nowrap px-4 py-3">${student.email}</td>
+                        <td class="whitespace-nowrap px-4 py-3">${student.phone}</td>
+                        <td class="whitespace-nowrap px-4 py-3">
+                            <a href="/students/${student.id}" class="mr-3 font-medium text-blue-600 hover:text-blue-800 hover:underline">View</a>
+                            <a href="/students/${student.id}/edit" class="font-medium text-blue-600 hover:text-blue-800 hover:underline">Edit</a>
                         </td>
                     </tr>
                 `;
@@ -136,7 +155,7 @@
 
                 document.querySelector('#student-table-body').innerHTML = `
                     <tr>
-                        <td colspan="5">Unable to load students. Please try again.</td>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">Unable to load students. Please try again.</td>
                     </tr>
                 `;
             }

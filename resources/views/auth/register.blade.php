@@ -3,43 +3,35 @@
 @section('title', 'Register')
 
 @section('content')
-    <h1>Register</h1>
+    <div class="mx-auto w-full max-w-md rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <h1 class="mb-6 text-2xl font-bold text-gray-900">Register</h1>
 
-    @include('partials.errors')
+        @include('partials.errors')
 
-    <form action="{{ route('register') }}" method="POST">
-        @csrf
+        <form action="{{ route('register') }}" method="POST" class="space-y-4">
+            @csrf
 
-        <div>
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}">
-        </div>
-        <br>
+            <x-form-input label="Name" name="name" />
 
-        <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}">
-        </div>
-        <br>
+            <x-form-input label="Email" name="email" type="email" />
 
-        <div>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password">
-        </div>
-        <br>
+            <x-form-input label="Password" name="password" type="password" />
 
-        <div>
-            <label for="password_confirmation">Confirm Password</label>
-            <input type="password" id="password_confirmation" name="password_confirmation">
-        </div>
-        <br>
+            <x-form-input label="Confirm Password" name="password_confirmation" type="password" />
 
-        <button type="submit">Register</button>
-    </form>
+            <button
+                type="submit"
+                class="inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+                Register
+            </button>
+        </form>
 
-    <br>
-    <p>
-        Already have an account?
-        <a href="{{ route('login') }}">Login</a>
-    </p>
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Already have an account?
+            <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:text-blue-800 hover:underline">
+                Login
+            </a>
+        </p>
+    </div>
 @endsection
